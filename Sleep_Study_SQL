@@ -1,0 +1,69 @@
+--# Average sleep duration for ages 27, 28 and 29
+SELECT
+    age,
+    ROUND(AVG(sleep_duration)::numeric, 2) AS average_sleep_duration
+FROM sleephealth
+WHERE age IN (27,28)
+GROUP BY age
+ORDER BY age;
+
+
+
+
+--#Find the Count of Sleep Disorder by age 27 to 29
+SELECT
+    age,
+    COUNT(*) AS maximum_sleep_disorder
+FROM sleephealth
+WHERE AGE IN (27,28,29)
+GROUP BY age
+ORDER BY age;
+
+
+
+--#Find the total people of different sleep disorders
+SELECT sleep_disorder,
+       COUNT(*) as Total_Sleep_Disorders
+FROM sleephealth
+GROUP BY sleep_disorder;
+
+
+
+--#Find the total percentage for stress_levels
+    SELECT
+        COUNT(*)AS stress_level,
+        ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER  (), 2) as percentage_of_stress
+        FROM sleephealth
+    GROUP BY stress_level
+    ORDER BY stress_level;
+
+
+
+-- #Count of good or bad sleep duration for ages 28 and 29
+SELECT
+    age,
+    CASE
+        WHEN sleep_duration >= 7 THEN 'Good'
+        ELSE 'Bad'
+    END AS sleep_category,
+    COUNT(*) AS people_count
+FROM sleephealth
+WHERE age IN (28, 29)
+GROUP BY
+    age,
+    CASE
+        WHEN sleep_duration >= 7 THEN 'Good'
+        ELSE 'Bad'
+    END
+ORDER BY age, sleep_category;
+
+
+--#Find the percentage of total stress level
+
+SELECT
+    stress_level,
+    ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentage_of_stress
+FROM sleephealth
+WHERE age IN (27, 28)
+GROUP BY stress_level
+ORDER BY stress_level;
